@@ -31,15 +31,23 @@ class Biblioteca:
         self.libros = []
     
     def agregarLibro(self):
-        try:
-            titulo = input("Digite el titulo del libro: ")
-            autor = input("Digite el nombre del autor del libro: ")
-            año = int(input("Digite el año de publicacion del libro: "))
-            self.libros.append(Libro(titulo, autor, año))
-        except TypeError:
-            print("Ese no es un año valido")
-        except Exception:
-            print("Ocurrio un error al añadir el libro")
+        while True:
+            try:
+                tipo = input("Es un libro digital o fisico? (d/F): ").lower()[0]
+                titulo = input("Digite el titulo del libro: ")
+                autor = input("Digite el nombre del autor del libro: ")
+                año = int(input("Digite el año de publicacion del libro: "))
+                if tipo == "d":
+                    formato = input("Digite el formato del libro: ")
+                    tamaño = int(input("Digite el tamaño del libro (en MB): "))
+                    self.libros.append(LibroDigital(titulo, autor, año, formato, tamaño))
+                    return
+                self.libros.append(Libro(titulo, autor, año))
+                return
+            except TypeError as e:
+                print("Ese no es un número válido: ", e)
+            except Exception as e:
+                print("Ocurrio un error al añadir el libro", e)
     
     def listarLibros(self):
         for libro in self.libros:
@@ -79,4 +87,20 @@ class Biblioteca:
         libro.prestar()
 
 class LibroDigital(Libro):
-    
+    def __init__(self, titulo, autor, año: int, formato, tamañoMB: int):
+        super().__init__(titulo, autor, año)
+        self.formato = formato
+        self.tamañoMB = tamañoMB
+
+    def prestar(self):
+        print("Libro descargado")
+
+biblioteca = Biblioteca()
+for i in range(5):
+    biblioteca.agregarLibro()
+
+biblioteca.listarLibros()
+for i in range(7):
+    biblioteca.prestarLibro()
+
+biblioteca.buscarPorAutor()

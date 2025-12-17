@@ -10,7 +10,7 @@ class Figura:
     
 class Rectangulo(Figura):
     def __init__(self, id, altura, base):
-        self.id = id
+        super().__init__(id)
         self.altura = altura
         self.base = base
     
@@ -24,7 +24,7 @@ class Rectangulo(Figura):
 
 class Circulo(Figura):
     def __init__(self, id, radio):
-        self.id = id
+        super().__init__(id)
         self.radio = radio
 
     def Cperimetro(self):
@@ -37,7 +37,7 @@ class Circulo(Figura):
 
 class Triangulo(Figura):
     def __init__(self, id, lado1, lado2, lado3):
-        self.id = id
+        super().__init__(id)
         self.lado1 = lado1
         self.lado2 = lado2
         self.lado3 = lado3
